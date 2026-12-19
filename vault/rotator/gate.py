@@ -1,6 +1,6 @@
 from vault.entitlements import load_entitlements
 
-UPSELL_URL = "https://powercore.app/products/view/?slug=rotator"
+UPSELL_URL = "https://powercore.app/products/"
 
 
 def rotator_owned() -> bool:

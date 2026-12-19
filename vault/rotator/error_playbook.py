@@ -207,17 +207,16 @@ def playbook_for(
             ),
             "actions": [
                 "Turn on Fall back to Auto if fixed fails (Vincent settings / prefs)",
-                "Or fix the pinned model id in Vault → Models",
+                "Or fix the pinned model id in Vincent settings",
                 "Or switch the Hub dropdown to Auto for this chat",
             ],
         },
         "rotator_locked": {
-            "title": "Rotator required",
-            "message": "Auto failover and the Models pool need the Rotator module.",
+            "title": "Auto unavailable",
+            "message": "Auto failover is not available in this build.",
             "actions": [
-                "Open the Rotator product page from the upsell link",
-                "Or use a single fixed provider key on free Vincent",
-                "Dev machines can set POWERCORE_ENTITLEMENT_DEV=1",
+                "Pick a single provider in the Vincent dropdown",
+                "Add another LLM key in Secrets, then try Auto again",
             ],
         },
         "image_too_large": {

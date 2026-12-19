@@ -11,6 +11,9 @@ A free, local-first toolkit for Windows from [PowerCore](https://powercore.app):
 
 Everything runs on your PC. The Vault service only answers requests from this machine.
 
+Keys are never written to disk as plain text. They live in Windows Credential Manager; a value
+too large for Credential Manager is encrypted to your Windows account (DPAPI) before it is saved.
+
 ## Requirements
 
 - Windows 10 or 11

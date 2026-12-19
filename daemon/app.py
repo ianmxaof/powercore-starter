@@ -44,9 +44,9 @@ from vault.snippet_parse import parse_secret_snippet  # noqa: E402
 from vault.suggest import looks_like_secret, suggest_key, suggest_project  # noqa: E402
 
 DEFAULT_PORT = int((os.getenv("POWERCORE_VAULT_PORT") or "18792").strip() or "18792")
-ROTATOR_UPSELL_URL = "https://powercore.app/products/view/?slug=rotator"
+ROTATOR_UPSELL_URL = "https://powercore.app/products/"
 
-# Strip secret-like substrings from operator-facing failover_log (Task 8 review).
+# Strip secret-like substrings from the user-facing failover_log.
 _SECRETISH_RE = re.compile(
     r"(?i)("
     r"sk-[A-Za-z0-9_-]{8,}"

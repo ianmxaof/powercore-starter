@@ -43,7 +43,7 @@ DEFAULT_MODELS: dict[str, str] = {
     "metamuse": "default",
 }
 
-ROTATOR_UPSELL_URL = "https://powercore.app/products/view/?slug=rotator"
+ROTATOR_UPSELL_URL = "https://powercore.app/products/"
 
 
 def default_model_for(provider: str | None) -> str | None:
@@ -77,7 +77,7 @@ def list_providers() -> list[dict[str, Any]]:
 
 
 def llm_key_count() -> int:
-    """Count of OpenAI-compatible hops with keys (for ≥2-key Rotator nudge)."""
+    """Count of OpenAI-compatible hops with keys (for the ≥2-key Auto hint)."""
     return len(list_providers())
 
 
@@ -88,7 +88,7 @@ def ask_single(
     model_id: str | None = None,
     complete: Any = None,
 ) -> dict[str, Any]:
-    """Fixed-route ask only; failover forced off. No Rotator entitlement required."""
+    """Fixed-route ask only; failover forced off. No entitlement required."""
     prov = (provider or "").strip()
     from vault.rotator.error_playbook import attach_playbook
 
@@ -146,7 +146,7 @@ def ask_single(
     )
     out = dict(result)
     out["mode"] = "single"
-    # Honest Rotator pitch on fixed-hop failure (429/quota/auth).
+    # Point at Auto when the fixed key fails for a reason another key would fix (429/quota/auth).
     if not out.get("ok"):
         out.setdefault("upsell", ROTATOR_UPSELL_URL)
         err = str(out.get("error") or "")
@@ -154,11 +154,11 @@ def ask_single(
         blob = f"{err} {log}".lower()
         if any(tok in blob for tok in ("429", "quota", "rate", "401", "403", "auth")):
             out["rotator_pitch"] = (
-                f"Rotator would have failed over to your next Vault key after {prov} failed."
+                f"{prov} failed. Switch Vincent to Auto to fail over to your next Vault key."
             )
     if llm_key_count() >= 2:
         out["rotator_nudge"] = (
-            f"Rotator pools your {llm_key_count()} Vault LLM keys with Auto failover."
+            f"You have {llm_key_count()} LLM keys in Vault. Auto uses them all with failover."
         )
     return out
 

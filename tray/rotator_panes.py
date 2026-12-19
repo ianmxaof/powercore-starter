@@ -49,7 +49,7 @@ HttpJson = Callable[..., tuple[int, dict]]
 
 FAVORITES_EMPTY_HINT = "Pick a provider, choose a model, then ★ to favorite"
 _ROUTE_AUTO_LABEL = "Auto"
-_ROUTE_AUTO_LOCKED = "Auto (Rotator)"
+_ROUTE_AUTO_LOCKED = "Auto (unavailable)"
 _MODEL_FAV_PREFIX = "★ "
 _ASK_TIMEOUT_S = 60.0
 # Full pool refresh walks every LLM hop; each may take ~20s on /models.
@@ -697,7 +697,7 @@ class QuickAskPane(ttk.Frame):
             "custom_instructions": "",
             "system_prompt_override": None,
         }
-        self._upsell_url = "https://powercore.app/products/view/?slug=rotator"
+        self._upsell_url = "https://powercore.app/products/"
         self._suppress_route_trace = False
         self._chip_buttons: list[ttk.Button] = []
         self._history_state: dict[str, Any] = chat_history.empty_state()
@@ -733,18 +733,18 @@ class QuickAskPane(ttk.Frame):
         self._upsell = ttk.Frame(self._stack, style=f"{style_prefix}.TFrame")
         ttk.Label(
             self._upsell,
-            text="Rotator unlocks Auto failover",
+            text="Auto failover is off",
             style="Section.TLabel",
         ).pack(anchor="w", padx=8, pady=(12, 4))
         ttk.Label(
             self._upsell,
-            text="Free Vincent uses one Vault key at a time. Buy Rotator for Auto failover, Models/OK, and favorites.",
+            text="Vincent is using one Vault key at a time. Add more LLM keys in Secrets to let Auto switch between them.",
             style="Muted.TLabel",
             wraplength=420,
         ).pack(anchor="w", padx=8, pady=2)
         ttk.Button(
             self._upsell,
-            text="Open Rotator",
+            text="Open Products",
             style="Accent.TButton",
             command=self._open_upsell,
         ).pack(anchor="w", padx=8, pady=(10, 8))
@@ -2941,12 +2941,12 @@ class QuickAskPane(ttk.Frame):
             self.status_label.configure(text=err, foreground=self._pc["danger"])
         elif free_tier and self._llm_key_count >= 2:
             self.status_label.configure(
-                text=f"Single mode · Rotator pools your {self._llm_key_count} keys",
+                text=f"Single mode · Auto can switch between your {self._llm_key_count} keys",
                 foreground=self._pc["violet"],
             )
         elif free_tier:
             self.status_label.configure(
-                text="Single mode (BYOK) · Auto needs Rotator",
+                text="Single mode · add a second LLM key to use Auto",
                 foreground=self._pc["muted"],
             )
         else:
@@ -3514,7 +3514,7 @@ class QuickAskPane(ttk.Frame):
             mode, provider = parse_route_combo(self.route_var.get())
             if mode == "auto" or not provider:
                 self.status_label.configure(
-                    text="Pick a provider (Auto needs Rotator)",
+                    text="Pick a provider",
                     foreground=self._pc["warn"],
                 )
                 return
@@ -3544,7 +3544,7 @@ class QuickAskPane(ttk.Frame):
             mode, provider = parse_route_combo(self.route_var.get())
             if mode == "auto" or not provider:
                 self.status_label.configure(
-                    text="Pick a provider (Auto needs Rotator)",
+                    text="Pick a provider",
                     foreground=self._pc["warn"],
                 )
                 return
@@ -3630,10 +3630,9 @@ class QuickAskPane(ttk.Frame):
             if locked:
                 self._clear_ask_busy()
                 self.status_label.configure(
-                    text="Rotator required for Auto — opening store",
+                    text="Auto is unavailable — pick a provider",
                     foreground=self._pc["warn"],
                 )
-                self._open_upsell()
                 return
             text = ""
             if isinstance(hint, str) and hint.strip():

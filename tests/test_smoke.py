@@ -70,6 +70,36 @@ def test_delete_removes_credman_entry(client):
     assert f"{CREDMAN_PREFIX}/default/TEMP_DELETE_ME_API_KEY" not in credman_targets()
 
 
+def _plaintext_hits(root, value: str) -> list[str]:
+    needles = (value.encode("utf-8"), value.encode("utf-16-le"))
+    return [
+        str(p) for p in root.rglob("*")
+        if p.is_file() and any(n in p.read_bytes() for n in needles)
+    ]
+
+
+def test_saved_secret_is_never_plaintext_on_disk(client, stored_key, home):
+    assert client.post(f"/v1/secrets/{stored_key}/reveal").status_code == 200
+    assert _plaintext_hits(home, FAKE_KEY) == []
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Credential Manager / DPAPI are Windows-only")
+def test_oversized_secret_is_sealed_with_dpapi(home):
+    from vault import credman
+
+    big = "-----BEGIN TEST BLOB-----" + "q" * 4000
+    assert credman.put_secret("default", "BIG_TEST_BLOB", big)
+    try:
+        assert credman.get_secret("default", "BIG_TEST_BLOB") == big
+        sealed = list((home).rglob("*.dpapi"))
+        assert sealed, "oversized value should land in a sealed file"
+        assert _plaintext_hits(home, big[:64]) == []
+    finally:
+        assert credman.delete_secret("default", "BIG_TEST_BLOB")
+    assert credman.get_secret("default", "BIG_TEST_BLOB") is None
+    assert not list(home.rglob("*.dpapi"))
+
+
 def test_no_entitlements_needed(client):
     from vault.entitlements import load_entitlements
 
