@@ -2500,7 +2500,7 @@ class VaultTrayApp(tk.Tk):
             body=(notice.get("message") or "Click to see what's new and download.")[:200],
             colors=PC,
             duration_ms=15000,
-            on_click=lambda: webbrowser.open(notice["url"]),
+            url=notice["url"],
         )
 
     def _poll_pair_requests(self) -> None:

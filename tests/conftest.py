@@ -29,6 +29,8 @@ os.environ["POWERCORE_VAULT_PORT"] = "18899"
 os.environ["POWERCORE_VAULT_URL"] = "http://127.0.0.1:18899"
 os.environ["POWERCORE_CREDMAN_PREFIX"] = CREDMAN_PREFIX
 os.environ["POWERCORE_STORE_CATALOG_OFFLINE"] = "1"
+os.environ["POWERCORE_TOAST_NATIVE"] = "0"
+os.environ["POWERCORE_UPDATE_CHECK"] = "0"
 os.environ.pop("POWERCORE_ENTITLEMENT_DEV", None)
 os.environ.pop("POWERCORE_VAULT_FILE_STORE", None)
 

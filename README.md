@@ -61,6 +61,10 @@ from powercore.app (no account, no data sent) and shows a small popup when a new
 Clicking it opens the download page; nothing is installed automatically. Turn it off with
 `POWERCORE_UPDATE_CHECK=0`. **Settings → Updates** checks on demand.
 
+Notices like this go to the Windows notification center (as "PowerCore Vault"), and Browser Hub
+tips go there through Chrome. If Windows notifications are off or unavailable, they show as a small
+popup instead; `POWERCORE_TOAST_NATIVE=0` always uses the popup.
+
 ## Tests
 
 ```powershell

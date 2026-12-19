@@ -1,5 +1,6 @@
 // Slow-cadence PowerCore product upsell micro-toasts.
-// Cadence state lives in Vault ui.json via /v1/upsell/toast*; Hub only paints.
+// Cadence state lives in Vault ui.json via /v1/upsell/toast*; Hub only paints:
+// a Windows notification (chrome.notifications) when allowed, else an in-panel card.
 
 (function (global) {
   "use strict";
@@ -79,8 +80,80 @@
     }
   }
 
-  function showToast(toast, durationMs) {
+  const PC_HUB_NOTIF_PREFIX = "pc-upsell:";
+  const pcHubNotifToastIds = new Map();
+
+  function notificationsApi() {
+    const c = global.chrome;
+    return c && c.notifications && typeof c.notifications.create === "function" ? c.notifications : null;
+  }
+
+  function permissionGranted(api) {
+    if (typeof api.getPermissionLevel !== "function") return Promise.resolve(true);
+    return new Promise((resolve) => {
+      try {
+        api.getPermissionLevel((level) => resolve(level === "granted"));
+      } catch (_) {
+        resolve(false);
+      }
+    });
+  }
+
+  let pcHubNotifListening = false;
+  function listenForClose(api) {
+    if (pcHubNotifListening || !api.onClosed) return;
+    pcHubNotifListening = true;
+    api.onClosed.addListener((id, byUser) => {
+      if (!pcHubNotifToastIds.has(id)) return;
+      const toastId = pcHubNotifToastIds.get(id);
+      pcHubNotifToastIds.delete(id);
+      if (byUser) ack(toastId, "dismiss");
+    });
+  }
+
+  // Windows notification center via Chrome; background.js opens the link on click.
+  async function showNative(toast, title, body, safeUrl) {
+    const api = notificationsApi();
+    if (!api || !(await permissionGranted(api))) return false;
+    const id = PC_HUB_NOTIF_PREFIX + (toast.id || Date.now());
+    const c = global.chrome;
+    try {
+      if (c.storage && c.storage.session) {
+        await c.storage.session.set({ [id]: safeUrl || "" });
+      }
+      const created = await new Promise((resolve) => {
+        api.create(
+          id,
+          {
+            type: "basic",
+            iconUrl: c.runtime.getURL("icons/icon128.png"),
+            title,
+            message: body,
+            contextMessage: "PowerCore Browser Hub",
+            priority: 0,
+          },
+          () => resolve(!(c.runtime && c.runtime.lastError))
+        );
+      });
+      if (!created) return false;
+    } catch (_) {
+      return false;
+    }
+    listenForClose(api);
+    pcHubNotifToastIds.set(id, toast.id);
+    ack(toast.id, "shown");
+    return true;
+  }
+
+  async function showToast(toast, durationMs) {
     if (!toast || !toast.title) return;
+    if (await showNative(toast, String(toast.title).slice(0, 80), String(toast.body || "").slice(0, 280), trustedStoreUrl(toast.url))) {
+      return;
+    }
+    showPanelToast(toast, durationMs);
+  }
+
+  function showPanelToast(toast, durationMs) {
     const host = ensureHost();
     const safeUrl = trustedStoreUrl(toast.url);
     const title = String(toast.title || "").slice(0, 80);
@@ -152,7 +225,7 @@
       if (!res || !res.ok) return;
       const data = await res.json();
       if (data && data.toast) {
-        showToast(data.toast, data.duration_ms);
+        await showToast(data.toast, data.duration_ms);
       }
       const interval = Math.max(60_000, Number(data && data.interval_ms) || 2_700_000);
       schedule(interval);
@@ -197,6 +270,7 @@
 
   global.pcHubStartUpsellToasts = startUpsellToasts;
   global.pcHubHideUpsellToast = hideToast;
+  global.pcHubShowUpsellToast = showToast;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {

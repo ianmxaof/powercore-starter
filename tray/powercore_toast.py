@@ -1,7 +1,11 @@
-"""Short-lived dark toast popups (PowerCore chrome). One at a time."""
+"""Toast notifications: Windows notification center first, dark in-app popup as fallback."""
 
 from __future__ import annotations
 
+import os
+import sys
+import webbrowser
+from pathlib import Path
 from typing import Any, Callable
 
 try:
@@ -12,7 +16,71 @@ except ImportError as e:  # pragma: no cover
 from tray.powercore_chrome import ui_font
 
 _active: tk.Toplevel | None = None
+_toaster: Any = None
 
+APP_ID = "PowerCore.Vault"
+APP_NAME = "PowerCore Vault"
+_ICON = Path(__file__).resolve().parents[1] / "design" / "brand" / "vault.ico"
+
+
+def _native_enabled() -> bool:
+    if sys.platform != "win32":
+        return False
+    return os.environ.get("POWERCORE_TOAST_NATIVE", "").strip().lower() not in ("0", "false", "off", "no")
+
+
+def _app_id() -> str:
+    return os.environ.get("POWERCORE_TOAST_APP_ID", "").strip() or APP_ID
+
+
+def _get_toaster() -> Any:
+    """One toaster per process; registers the app name + icon for the current user if missing."""
+    global _toaster
+    if _toaster is not None:
+        return _toaster
+    import winreg
+
+    from windows_toasts import InteractableWindowsToaster
+    from windows_toasts.register_hkey_aumid import register_hkey
+
+    app_id = _app_id()
+    try:
+        winreg.CloseKey(winreg.OpenKey(winreg.HKEY_CURRENT_USER, rf"Software\Classes\AppUserModelId\{app_id}"))
+    except FileNotFoundError:
+        register_hkey(app_id, APP_NAME, _ICON if _ICON.is_file() else None)
+    _toaster = InteractableWindowsToaster(APP_NAME, app_id)
+    return _toaster
+
+
+def _show_native(
+    parent: tk.Misc | None,
+    title: str,
+    body: str,
+    duration_ms: int,
+    url: str | None,
+    on_click: Callable[[], Any] | None,
+) -> bool:
+    try:
+        from windows_toasts import Toast, ToastDuration
+
+        toast = Toast([(title or "Notice")[:80]] + ([body[:200]] if body else []))
+        if duration_ms > 10_000:
+            toast.duration = ToastDuration.Long
+        if url:
+            # Protocol activation: Windows opens the link itself, even after Vault exits.
+            toast.launch_action = url
+        elif on_click is not None:
+            def _activated(_args: Any) -> None:
+                if parent is not None:
+                    parent.after(0, on_click)
+                else:
+                    on_click()
+
+            toast.on_activated = _activated
+        _get_toaster().show_toast(toast)
+        return True
+    except Exception:  # noqa: BLE001 - missing package, old Windows, notifications off: use the popup
+        return False
 
 
 def show_toast(
@@ -23,8 +91,29 @@ def show_toast(
     colors: dict[str, str] | None = None,
     duration_ms: int = 6000,
     on_click: Callable[[], Any] | None = None,
+    url: str | None = None,
 ) -> tk.Toplevel | None:
-    """Show one dark toast near the bottom-right of ``parent`` (or the screen)."""
+    """Show a Windows notification; fall back to one dark popup near the bottom-right of the screen.
+
+    ``url`` opens on click. ``POWERCORE_TOAST_NATIVE=0`` forces the in-app popup.
+    Returns the popup window, or None when Windows showed it.
+    """
+    if _native_enabled() and _show_native(parent, title, body, duration_ms, url, on_click):
+        return None
+    if url and on_click is None:
+        on_click = lambda: webbrowser.open(url)  # noqa: E731
+    return _show_popup(parent, title=title, body=body, colors=colors, duration_ms=duration_ms, on_click=on_click)
+
+
+def _show_popup(
+    parent: tk.Misc | None,
+    *,
+    title: str,
+    body: str = "",
+    colors: dict[str, str] | None = None,
+    duration_ms: int = 6000,
+    on_click: Callable[[], Any] | None = None,
+) -> tk.Toplevel | None:
     global _active
     pc = colors or {
         "bg": "#0b0f14",

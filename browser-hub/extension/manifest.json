@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PowerCore Browser Hub",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Free side panel: scan and collect page media, download as ZIP, and chat with Vincent using the keys in your local PowerCore Vault.",
   "icons": {
     "16": "icons/icon16.png",
@@ -16,7 +16,8 @@
     "sidePanel",
     "downloads",
     "tabs",
-    "windows"
+    "windows",
+    "notifications"
   ],
   "host_permissions": ["http://*/*", "https://*/*"],
   "action": {
