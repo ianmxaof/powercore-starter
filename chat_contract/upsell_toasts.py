@@ -1,4 +1,4 @@
-"""Slow-cadence PowerCore product upsell toasts (PX-016 / PX-075).
+"""Slow-cadence PowerCore product upsell toasts.
 
 Canonical pitches: ``design/powercore-upsell-toasts.json``.
 Cadence state lives in shared ``ui.json`` under ``upsell_toasts``.

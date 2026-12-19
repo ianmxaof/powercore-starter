@@ -1,0 +1,2 @@
+# Third-party libraries ship byte-for-byte as published upstream; never convert line endings.
+browser-hub/extension/vendor/** -text

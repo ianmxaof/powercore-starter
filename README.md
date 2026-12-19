@@ -8,6 +8,8 @@ A free, local-first toolkit for Windows from [PowerCore](https://powercore.app):
   chatting. Add several and Vincent can switch between them automatically when one fails or runs
   out of quota.
 - **Products tab**: browse other PowerCore tools and open their product pages.
+- **Browser Hub**: a Chrome / Edge side panel for saving page images and videos, with Vincent chat
+  that uses the keys in your Vault. See [`browser-hub/README.md`](browser-hub/README.md).
 
 Everything runs on your PC. The Vault service only answers requests from this machine.
 

@@ -1159,7 +1159,7 @@ def upsell_toast_next(
     warmed: bool = True,
     force: bool = False,
 ) -> dict[str, Any]:
-    """Slow-cadence product tip (PX-075). Free; one toast when due."""
+    """Slow-cadence product tip. Free; one toast when due."""
     from chat_contract.upsell_toasts import load_catalog, pick_next_toast
 
     prefs = load_chat_ui_prefs()

@@ -257,7 +257,7 @@ def format_model_row(
 
     owner = row.get("owned_by") or "—"
 
-    # Full cells — live ellipsis applied by TreeCellEllipsisBinder (PX-034/037).
+    # Full cells — live ellipsis applied by TreeCellEllipsisBinder.
     return (
         ok_cell,
         provider,
@@ -1061,7 +1061,7 @@ class QuickAskPane(ttk.Frame):
         )
         tscroll.pack(side="right", fill="y", padx=(1, 1), pady=1)
         self.transcript.configure(yscrollcommand=tscroll.set)
-        # Compact tray density: minimal turn gaps so more completion fits (PX-049).
+        # Compact tray density: minimal turn gaps so more completion fits.
         self.transcript.tag_configure(
             "user",
             foreground=self._pc["accent"],
@@ -3422,7 +3422,7 @@ class QuickAskPane(ttk.Frame):
         if getattr(self, "_transcript_empty", False):
             self.transcript.delete("1.0", tk.END)
             self._transcript_empty = False
-        # Single newline after role lines — tray stays dense (PX-049).
+        # Single newline after role lines — tray stays dense.
         self.transcript.insert(tk.END, text, tag)
         if not text.endswith("\n"):
             self.transcript.insert(tk.END, "\n", tag)
@@ -3836,7 +3836,7 @@ class QuickAskPane(ttk.Frame):
                 pitch = str(body.get("rotator_pitch") or "").strip() if isinstance(body, dict) else ""
                 nudge = str(body.get("rotator_nudge") or "").strip() if isinstance(body, dict) else ""
                 if ok and content:
-                    # Soft typewriter reveal (PX-048) — then polish to markdown.
+                    # Soft typewriter reveal — then polish to markdown.
                     fin = finalize_assistant_reply(content)
                     answer = fin.answer
                     thinking = fin.thinking

@@ -75,7 +75,7 @@ def _rounded_rect(
 
 
 def clamp_scroll_first(first: float, span: float) -> float:
-    """Clamp yview ``moveto`` first so the thumb can reach the true end (PX-038)."""
+    """Clamp yview ``moveto`` first so the thumb can reach the true end."""
     sp = max(0.0, min(1.0, float(span)))
     if sp >= 1.0:
         return 0.0
@@ -88,7 +88,7 @@ def thumb_span_px(
     track_len: int,
     min_thumb: int,
 ) -> tuple[int, int]:
-    """Pixel (start, end) for a thumb on a track of ``track_len`` (PX-038)."""
+    """Pixel (start, end) for a thumb on a track of ``track_len``."""
     span = max(0.0, min(1.0, float(last) - float(first)))
     if span >= 0.999:
         return 0, max(1, int(track_len))
@@ -265,7 +265,7 @@ class PowerCoreChromeScrollbar(tk.Canvas):
     def _on_press(self, event: tk.Event) -> None:
         pos = self._frac_at(event)
         span = self._visible_span()
-        # Click in track (outside the content window) jumps; use real span (PX-038).
+        # Click in track (outside the content window) jumps; use real span.
         if span < 0.999 and (pos < self._first or pos > self._last):
             new_first = max(0.0, min(1.0 - span, pos - span / 2.0))
             self._move_to(new_first)

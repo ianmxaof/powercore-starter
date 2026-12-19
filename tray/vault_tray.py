@@ -2911,7 +2911,7 @@ class VaultTrayApp(tk.Tk):
             "PC.Treeview",
             [("Treeview.treearea", {"sticky": "nswe"})],
         )
-        # Prefer PowerCoreChromeCheck / PowerCoreChromeRadio (PX-035). ttk fallbacks
+        # Prefer PowerCoreChromeCheck / PowerCoreChromeRadio. ttk fallbacks
         # still get dark + accent map so nothing ships as OS-white toggles.
         style.configure(
             "PC.TCheckbutton",
@@ -3182,7 +3182,7 @@ class VaultTrayApp(tk.Tk):
             row=2, column=0, sticky="w", padx=14, pady=(10, 4)
         )
         kind_var = tk.StringVar(value="general")
-        # Chrome radios — accent chromatic (PX-035); avoid Combobox focus bugs in modals.
+        # Chrome radios — accent chromatic; avoid Combobox focus bugs in modals.
         from tray.powercore_chrome_widgets import PowerCoreChromeRadio
 
         kind_frame = ttk.Frame(dlg, style="PC.TFrame")

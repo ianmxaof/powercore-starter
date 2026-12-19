@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PowerCore Browser Hub</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/gallery.css" />
+</head>
+<body>
+  <div id="app">
+    <nav class="pc-nav-tabs" role="tablist" aria-label="PowerCore Browser Hub sections">
+      <button type="button" role="tab" class="pc-nav-tab" id="navAsk" data-panel="ask" aria-selected="true">Vincent</button>
+      <button type="button" role="tab" class="pc-nav-tab" id="navGallery" data-panel="gallery" aria-selected="false">Gallery</button>
+      <button type="button" role="tab" class="pc-nav-tab" id="navCollected" data-panel="collected" aria-selected="false">Collected</button>
+      <button type="button" role="tab" class="pc-nav-tab" id="navTools" data-panel="tools" aria-selected="false">Tools</button>
+      <button type="button" role="tab" class="pc-nav-tab" id="navHub" data-panel="hub" aria-selected="false">Hub</button>
+    </nav>
+
+    <section id="view-ask" class="pc-panel-view pc-panel-view--ask active">
+      <div class="pc-ask" id="quickAskSection">
+        <header class="pc-ask-header">
+          <strong class="pc-ask-title">Vincent</strong>
+          <div class="pc-ask-header-actions">
+            <button type="button" id="qaTabFocusBtn" class="pc-icon-btn pc-tab-focus pc-tab-focus--current" title="Page focus: current tab" aria-label="Page focus: current tab" data-mode="current">
+              <span class="pc-tab-focus__glyph" aria-hidden="true"></span>
+            </button>
+            <button type="button" id="qaNewChatBtn" class="pc-icon-btn" title="New chat (keeps other tabs open)" aria-label="New chat">✎</button>
+            <button type="button" id="qaPopoutBtn" class="pc-icon-btn" title="Pop out Vincent workstation" aria-label="Pop out">⧉</button>
+            <button type="button" id="qaSettingsBtn" class="pc-icon-btn" title="Settings" aria-label="Settings">⚙</button>
+          </div>
+        </header>
+
+        <div class="pc-ask-tabs" id="qaOpenTabs" aria-label="Open Vincent chats">
+          <button type="button" id="qaTabsPrev" class="pc-ask-tabs__nav" title="Earlier tabs" aria-label="Earlier tabs" hidden>‹</button>
+          <div class="pc-ask-tabs__rail" id="qaOpenTabsRail" role="tablist"></div>
+          <button type="button" id="qaTabsNext" class="pc-ask-tabs__nav" title="Later tabs" aria-label="Later tabs" hidden>›</button>
+        </div>
+
+        <div id="qaTranscript" class="pc-ask-transcript" aria-live="polite"></div>
+
+        <div id="qaSettingsPanel" class="pc-ask-settings" hidden>
+          <div class="pc-ask-settings__head">
+            <strong>Chat preferences</strong>
+            <button type="button" id="qaSettingsClose" class="pc-icon-btn" title="Close" aria-label="Close settings">×</button>
+          </div>
+
+          <div class="pc-ask-settings__split" id="qaSettingsSplit">
+            <div class="pc-ask-settings__prefs" id="qaSettingsPrefs">
+              <p class="pc-hint">Same custom instructions Vault Vincent uses. ‹ › browse pages; Add makes a new set. Save activates the page you are on for Vincent.</p>
+              <div class="pc-ask-instr-pager" id="qaInstrPager" aria-label="Custom instructions page">
+                <button type="button" id="qaInstrPrev" class="pc-ask-instr-pager__btn" title="Previous instructions" aria-label="Previous instructions">‹</button>
+                <span id="qaInstrPageInfo" class="pc-hint pc-ask-instr-pager__info">1 / 1</span>
+                <button type="button" id="qaInstrNext" class="pc-ask-instr-pager__btn" title="Next instructions" aria-label="Next instructions">›</button>
+                <button type="button" id="qaInstrAdd" class="pc-ask-instr-pager__add" title="Add instruction set" aria-label="Add instruction set">Add</button>
+                <span id="qaInstrActiveHint" class="pc-hint pc-ask-instr-pager__active" hidden></span>
+                <span id="qaSettingsStatus" class="pc-hint pc-ask-instr-pager__status"></span>
+                <button type="button" id="qaSettingsSave" class="pc-btn pc-ask-instr-pager__save">Save</button>
+              </div>
+              <div class="pc-ask-settings__instr-block" id="qaSettingsInstrBlock">
+                <label class="pc-ask-settings__label" for="qaCustomInstructions">Custom instructions</label>
+                <textarea id="qaCustomInstructions" class="pc-ask-settings__field" rows="6" placeholder="Tone, units, always-do rules…"></textarea>
+              </div>
+              <div
+                class="pc-ask-sash"
+                id="qaSettingsSashInstr"
+                role="separator"
+                aria-orientation="horizontal"
+                aria-label="Resize custom instructions"
+                tabindex="0"
+              ></div>
+              <div class="pc-ask-settings__toggles" id="qaSettingsToggles">
+                <label class="pc-ask-settings__check">
+                  <input type="checkbox" id="qaShowThinkingToggle" checked />
+                  Show thinking
+                </label>
+                <label class="pc-ask-settings__check">
+                  <input type="checkbox" id="qaUpsellTipsToggle" checked />
+                  Product tips (slow cadence)
+                </label>
+                <p class="pc-hint">Shared with Vault Vincent and PC-Notes — same setting, every surface. Tips cycle PowerCore expansions about every 45 minutes after a short warm-up.</p>
+              </div>
+            </div>
+
+            <div
+              class="pc-ask-sash"
+              id="qaSettingsSashPrefs"
+              role="separator"
+              aria-orientation="horizontal"
+              aria-label="Resize preferences and previous conversations"
+              tabindex="0"
+            ></div>
+
+            <div class="pc-ask-conversations" id="qaSettingsConvs">
+              <div class="pc-ask-conversations__head">
+                <strong>Previous conversations</strong>
+                <div class="pc-ask-conversations__actions">
+                  <button type="button" id="qaConvExportAllBtn" class="pc-ask-action pc-ask-conv-export-all" title="Download a zip of every chat as markdown (includes Thinking)">Export all</button>
+                  <button type="button" id="qaConvRefreshBtn" class="pc-icon-btn" title="Refresh" aria-label="Refresh conversations">⟳</button>
+                </div>
+              </div>
+              <p class="pc-hint">Shared with Vault Vincent and PC-Notes — same history file, every surface.</p>
+              <input type="search" id="qaConvSearch" class="pc-ask-settings__field pc-ask-conv-search" placeholder="Search previous chats…" autocomplete="off" />
+              <div id="qaConvPager" class="pc-ask-conv-pager" hidden>
+                <button type="button" id="qaConvPrevBtn" class="pc-btn pc-btn--quiet">Prev</button>
+                <span id="qaConvPageInfo" class="pc-hint"></span>
+                <button type="button" id="qaConvNextBtn" class="pc-btn pc-btn--quiet">Next</button>
+              </div>
+              <div id="qaConvList" class="pc-ask-conv-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quickAskBody" class="pc-ask-composer-host">
+          <p class="pc-hint">Checking Vault…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-gallery" class="pc-panel-view">
+      <div class="pc-toolbar">
+        <button type="button" id="btnScanTab" class="pc-btn">Scan this tab</button>
+        <button type="button" id="btnResolveFull" class="pc-btn" hidden title="Opens each linked page in the background and swaps in its full-size image or video">Resolve full-size</button>
+        <span id="galleryStatus" class="pc-hint"></span>
+      </div>
+      <div class="pc-toolbar pc-viewbar" aria-label="Gallery filter and sort">
+        <label class="pc-viewbar__field" title="Show one kind of item">
+          <span class="pc-viewbar__label">Filter</span>
+          <select id="galleryFilter" class="pc-select" aria-label="Filter gallery by kind">
+            <option value="">All</option>
+            <option value="image">Images</option>
+            <option value="video">Videos</option>
+            <option value="article">Articles</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label class="pc-viewbar__field" title="Order of tiles in the grid">
+          <span class="pc-viewbar__label">Sort</span>
+          <select id="gallerySort" class="pc-select" aria-label="Sort gallery">
+            <option value="default">Capture order</option>
+            <option value="type">Type</option>
+            <option value="nameAsc">Name A→Z</option>
+            <option value="nameDesc">Name Z→A</option>
+            <option value="resDesc">Resolution ↓</option>
+            <option value="resAsc">Resolution ↑</option>
+          </select>
+        </label>
+      </div>
+      <div class="pc-toolbar pc-selbar" aria-label="Gallery selection">
+        <button type="button" id="btnGallerySelectAll" class="pc-btn pc-btn--quiet" disabled title="Select or deselect every visible tile">Select all</button>
+        <span id="gallerySelCount" class="pc-hint" aria-live="polite"></span>
+        <button type="button" id="btnCollectSelected" class="pc-btn pc-btn--quiet" disabled>Collect selected</button>
+        <button type="button" id="btnCollectAll" class="pc-btn pc-btn--quiet" disabled>Collect all</button>
+      </div>
+      <div id="galleryRuleSuggestions" class="pc-toolbar pc-rule-suggestions" hidden></div>
+      <div id="galleryGrid" class="pc-grid" role="listbox" aria-multiselectable="true" aria-label="Scanned media — click to select, double-click to browse, Shift for a range, right-click for actions"></div>
+      <div id="galleryEmpty" class="pc-empty-state">No media scanned yet. Click "Scan this tab" to look for images/video on the active page.</div>
+    </section>
+
+    <section id="view-collected" class="pc-panel-view">
+      <div class="pc-toolbar">
+        <button type="button" id="btnDownloadAll" class="pc-btn" title="Download every collected item as one .zip">Zip all</button>
+        <label class="pc-hint"><input type="checkbox" id="chkConvertPng" /> Convert images to PNG</label>
+        <span id="collectedStatus" class="pc-hint"></span>
+      </div>
+      <div class="pc-toolbar pc-viewbar" aria-label="Collected filter and sort">
+        <label class="pc-viewbar__field" title="Show one kind of item">
+          <span class="pc-viewbar__label">Filter</span>
+          <select id="collectedFilter" class="pc-select" aria-label="Filter collected by kind">
+            <option value="">All</option>
+            <option value="image">Images</option>
+            <option value="video">Videos</option>
+            <option value="article">Articles</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label class="pc-viewbar__field" title="Show items collected from one site">
+          <span class="pc-viewbar__label">Source</span>
+          <select id="collectedSource" class="pc-select" aria-label="Filter collected by source site">
+            <option value="">All sites</option>
+          </select>
+        </label>
+        <label class="pc-viewbar__field" title="Order of tiles in the grid (newest collected first by default)">
+          <span class="pc-viewbar__label">Sort</span>
+          <select id="collectedSort" class="pc-select" aria-label="Sort collected">
+            <option value="addedAt" selected>Date added (newest)</option>
+            <option value="addedAtAsc">Date added (oldest)</option>
+            <option value="default">Capture order</option>
+            <option value="source">Source</option>
+            <option value="type">Type</option>
+            <option value="nameAsc">Name A→Z</option>
+            <option value="nameDesc">Name Z→A</option>
+            <option value="resDesc">Resolution ↓</option>
+            <option value="resAsc">Resolution ↑</option>
+          </select>
+        </label>
+        <label class="pc-viewbar__field" title="How many tiles to show on each page">
+          <span class="pc-viewbar__label">Per page</span>
+          <select id="collectedPageSize" class="pc-select" aria-label="Collected tiles per page">
+            <option value="12">12</option>
+            <option value="24" selected>24</option>
+            <option value="48">48</option>
+            <option value="64">64</option>
+            <option value="96">96</option>
+          </select>
+        </label>
+      </div>
+      <div class="pc-toolbar pc-selbar" aria-label="Collected selection">
+        <button type="button" id="btnCollectedSelectAll" class="pc-btn pc-btn--quiet" disabled title="Select or deselect every item matching the current filter (all pages)">Select all</button>
+        <span id="collectedSelCount" class="pc-hint" aria-live="polite"></span>
+        <button type="button" id="btnZipSelected" class="pc-btn pc-btn--quiet" disabled>Zip selected</button>
+        <button type="button" id="btnRemoveSelected" class="pc-btn pc-btn--quiet pc-btn--danger" disabled>Remove selected</button>
+      </div>
+      <div id="collectedGrid" class="pc-grid" role="listbox" aria-multiselectable="true" aria-label="Collected media — click to select, double-click to browse with scroll wheel, Shift for a range, right-click for actions"></div>
+      <div id="collectedPager" class="pc-ask-conv-pager" hidden>
+        <button type="button" id="collectedPrevBtn" class="pc-btn pc-btn--quiet">Prev</button>
+        <span id="collectedPageInfo" class="pc-hint" aria-live="polite"></span>
+        <button type="button" id="collectedNextBtn" class="pc-btn pc-btn--quiet">Next</button>
+      </div>
+      <div id="collectedEmpty" class="pc-empty-state">Nothing collected yet. Collect from Gallery, then double-click a tile to browse full-size (scroll wheel steps).</div>
+    </section>
+
+    <section id="view-tools" class="pc-panel-view">
+
+      <div class="pc-settings-group">
+        <label class="pc-settings-row">
+          <input type="checkbox" id="setConvertPngDefault" />
+          <span>Convert images to PNG by default</span>
+        </label>
+        <p class="pc-hint pc-settings-note">Sets the default for the Collected tab's checkbox — still overridable there per download.</p>
+      </div>
+
+      <div class="pc-settings-group">
+        <label class="pc-settings-row">
+          <span>Download folder (inside your browser's Downloads folder)</span>
+        </label>
+        <input type="text" id="setDownloadFolder" class="pc-text-input" placeholder="PowerCore Hub" />
+        <p class="pc-hint pc-settings-note">Always a subfolder under your browser's Downloads location — there's no way for an extension to save to an arbitrary folder on your computer. Use "/" for nested folders, e.g. "PowerCore Hub/Images".</p>
+      </div>
+
+      <div class="pc-settings-group">
+        <label class="pc-settings-row">
+          <span>Organization name (secret auto-names)</span>
+        </label>
+        <input type="text" id="setOrganizationName" class="pc-text-input" placeholder="powercore" />
+        <p class="pc-hint pc-settings-note">Used when capturing an API/token/key from a site with no known hint — e.g. org <code>powercore</code> + site <code>example</code> → <code>powercore-example-api</code> / <code>POWERCORE_EXAMPLE_API</code>.</p>
+      </div>
+
+      <div class="pc-settings-group">
+        <label class="pc-settings-row">
+          <input type="checkbox" id="setUseSaveAsPrompt" />
+          <span>Ask me where to save each download</span>
+        </label>
+        <p class="pc-hint pc-settings-note">When on, Chrome's own Save As dialog opens for every download instead of saving automatically to the folder above.</p>
+      </div>
+
+      <div class="pc-settings-group">
+        <label class="pc-settings-row">
+          <input type="checkbox" id="setDocumentExportSortByDomain" />
+          <span>Sort Vincent chat exports by domain</span>
+        </label>
+        <p class="pc-hint pc-settings-note">Chat markdown exports land under Download folder / domain (e.g. github). Same domain reuses that folder. Filenames follow the conversation title. Still under your browser Downloads location — not an arbitrary disk path.</p>
+      </div>
+
+      <div class="pc-settings-group">
+        <label class="pc-settings-row">
+          <span>Full-size URL rules</span>
+        </label>
+        <div id="urlRulesList"></div>
+        <p id="urlRulesEmpty" class="pc-hint pc-settings-note">None yet. When a scan finds thumbnail-style URLs (e.g. <code>_300px.jpg</code>, <code>/thumbs/</code>), the Gallery tab offers a one-click rule for that site.</p>
+      </div>
+    </section>
+
+    <section id="view-hub" class="pc-panel-view">
+      <div class="pc-vault-strip" id="vaultStatusStrip">
+        <span class="pc-vault-dot pc-vault-dot--offline" id="vaultStatusDot" aria-hidden="true"></span>
+        <span id="vaultStatusText">Checking Vault…</span>
+        <span class="pc-hint">— gallery, collected, and downloading all work either way.</span>
+        <button type="button" id="btnVaultPair" class="pc-btn pc-btn--accent" style="margin-left:auto;" hidden>Connect to Vault</button>
+        <button type="button" id="btnVaultRefresh" class="pc-btn" style="margin-left:auto;">Refresh</button>
+      </div>
+
+      <div class="pc-module-row">
+        <div class="pc-module-row__info">
+          <strong>Gallery &amp; Collected</strong>
+          <p class="pc-hint">Scan pages, collect media, download single items or a ZIP, with optional PNG conversion. Always on in the free Hub.</p>
+        </div>
+        <span class="pc-module-badge pc-module-badge--included">Included</span>
+      </div>
+
+
+    </section>
+  </div>
+
+  <!-- Right-click menu for Gallery / Collected tiles; items are built per view in gallery.js. -->
+  <div id="pcTileMenu" class="pc-ctx-menu" role="menu" aria-label="Media actions" hidden></div>
+
+  <!-- Full-size browse overlay (Gallery + Collected). Wheel / arrows step; Esc or × closes. -->
+  <div id="pcBrowse" class="pc-browse" role="dialog" aria-modal="true" aria-label="Browse media" hidden>
+    <button type="button" id="pcBrowseClose" class="pc-browse__close" title="Close" aria-label="Close">×</button>
+    <div class="pc-browse__stage" id="pcBrowseStage"></div>
+    <div class="pc-browse__bar">
+      <div class="pc-browse__meta">
+        <span id="pcBrowseCounter" class="pc-browse__counter"></span>
+        <span id="pcBrowseHint" class="pc-browse__hint"></span>
+      </div>
+      <div class="pc-browse__actions">
+        <button type="button" id="pcBrowseCollect" class="pc-btn pc-btn--quiet">Collect</button>
+        <button type="button" id="pcBrowseDownload" class="pc-btn pc-btn--quiet">Download</button>
+        <button type="button" id="pcBrowseOpenTab" class="pc-btn pc-btn--quiet">Open in new tab</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- content-scan.js is NOT loaded here — it is injected into target tabs on demand.
+       media-scan-lib.js is both: injected into tabs ahead of content-scan.js / page-tools.js,
+       and loaded here for its pure helpers (frame merge, detail-page parsing). -->
+  <script src="settings.js"></script>
+  <script src="vault-bridge.js"></script>
+  <script src="secret-redact.js"></script>
+  <script src="lib/zip.js"></script>
+  <script src="download-routing.js"></script>
+  <script src="webp-convert.js"></script>
+  <script src="media-scan-lib.js"></script>
+  <script src="vincent-agent.js"></script>
+  <script src="vincent-image-attach.js"></script>
+  <script src="vincent-pdf.js"></script>
+  <script src="vincent-pdf-extract.js"></script>
+  <script src="vincent-ocr.js"></script>
+  <script src="vincent-stream.js"></script>
+  <script src="vincent-search.js"></script>
+  <script src="markdown-subset.js"></script>
+  <script src="mermaid-render.js"></script>
+  <script src="vincent-error-playbook.js"></script>
+  <script src="upsell-toast.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Live Treeview ellipsis + truncated-cell tooltips (PX-034 / PX-037).
+"""Live Treeview ellipsis + truncated-cell tooltips.
 
 Display text tracks the **current** column pixel width. When the window or
 column grows enough for the full value, the ``...`` gutter disappears.

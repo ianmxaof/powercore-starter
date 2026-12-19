@@ -1,4 +1,4 @@
-"""Short-lived dark toast popups (PowerCore chrome). One at a time — PX-016."""
+"""Short-lived dark toast popups (PowerCore chrome). One at a time."""
 
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ def show_toast(
         _close()
 
     def _bind_tree(w: tk.Misc) -> None:
-        # Labels cover most of the toast; without this, clicks on title/body are a no-op (PX-040).
+        # Labels cover most of the toast; without this, clicks on title/body are a no-op.
         w.bind("<Button-1>", _click)
         if on_click is not None:
             try:

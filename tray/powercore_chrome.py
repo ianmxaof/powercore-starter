@@ -57,7 +57,7 @@ PANEL_H_MESSAGE = 56
 PANEL_H_CONVERSATION = 220
 PANEL_H_LIST = 220
 
-# Treeview cell ellipsis (PX-034) — leave a visible gap between columns.
+# Treeview cell ellipsis — leave a visible gap between columns.
 TREE_CELL_CHAR_PX = 7
 TREE_CELL_PAD_PX = 28  # padding + gutter so text does not run into the next column
 ELLIPSIS = "..."
@@ -88,7 +88,7 @@ def ellipsis_text(text: object, max_chars: int) -> str:
 
 
 def ellipsis_for_column(text: object, *, width_px: int) -> str:
-    """Truncate a cell to the column's pixel width (PX-034)."""
+    """Truncate a cell to the column's pixel width."""
     return ellipsis_text(text, tree_column_char_budget(width_px))
 
 

@@ -16,7 +16,6 @@ Shared UX contract for Vault Vincent and PC-Notes assistant surfaces.
   Archive soft-hides into an **Archived** section; delete removes the chat from disk history.
 - Icon chrome uses short hover tooltips (`Copy`, `Export`, …) via `bind_chrome_tooltip`.
 - **Mouse wheel** over the rail scrolls the chat list (not the conversation / composer).
-  Cross-app rule: `design/powercore-ux.preferences.md` → **PX-001**.
 
 ## Chat / Ask split
 
@@ -24,18 +23,18 @@ Shared UX contract for Vault Vincent and PC-Notes assistant surfaces.
 - Drag the border between them to resize; **composer height** persists as `composer_height`
   in the same `ui.json`.
 - Hub side-panel Ask: drag the sash above the composer to resize the chat box;
-  height persists as Hub `composerHeight` (PX-091).
+  height persists as Hub `composerHeight`.
 - **Send** must stay visible at the product’s default window size (pack Send before the
-  composer Text; see **PX-026** / **PX-027** in `design/powercore-ux.preferences.md`).
-- Tray Chat density is **compact** (PX-049): single newlines between turns, minimal
+  composer Text).
+- Tray Chat density is **compact**: single newlines between turns, minimal
   Text tag spacing, so more of the completion fits in the small panel.
 
 ## Sidebar / side-panel Ask (Leo layout)
 
-Narrow Hub / browser side panels follow **PX-030**: composer pinned to the bottom,
+Narrow Hub / browser side panels: composer pinned to the bottom,
 scrollable transcript above, user bubble right / assistant text left + Copy (and
 Fork/Redo when history is durable). Settings gear opens **shared** custom
-instructions (PX-031) — not a surface-local prompt store.
+instructions — not a surface-local prompt store.
 
 Empty state shows 4 clickable suggestion chips (reshuffled each time the
 transcript goes empty — including on New chat), ranked first from cheap local
@@ -71,12 +70,12 @@ Under each assistant turn:
   inside Canvas-hosted Chat on Windows). Hover tips apply. Fork opens a sibling
   chat through that turn (`POST /v1/chat/history/{id}/fork` on Hub).
   Hub click feedback: Copy/Fork briefly show ✓; Redo shows a mid-paced spinner
-  while truncate+resubmit runs (PX-102).
+  while truncate+resubmit runs.
 - **Timestamp** — relative time (`now` / `5m ago`) beside Copy when the message has
   `at` (ISO). Hub shows it next to the Copy control; Vault Vincent shows it on the
   action row.
 - **Hub attachments** — composer accepts PDF, images, `.txt`, and `.md`. Click the
-  pending chip (not ✕) for an in-panel lightbox preview; Esc closes (PX-103).
+  pending chip (not ✕) for an in-panel lightbox preview; Esc closes.
 
 ## Open tabs (Hub Vincent)
 
@@ -118,13 +117,13 @@ Under each assistant turn:
 - Header icon cycles **current tab → all tabs → no tabs**. Same glyph; pip count
   / slash marks the mode. Persisted as Hub `tabFocusMode`.
 
-## Product upsell toasts (PX-075)
+## Product upsell toasts
 
 - Slow-cadence micro-toasts cycle PowerCore store products (Hub modules,
   Rotator, Research Desk, Text Expander, …). Cadence state:
   `ui.json` → `upsell_toasts`. Catalog: `design/powercore-upsell-toasts.json`.
 - Hub: `/v1/upsell/toast` + `/v1/upsell/toast/ack`. Skip pitches for owned
-  product ids. One toast at a time (PX-016). Vincent ⚙ → **Product tips**
+  product ids. One toast at a time. Vincent ⚙ → **Product tips**
   toggles `upsell_toasts.enabled`. Dismiss snoozes ~24h and advances.
 
 ## Send keys
@@ -135,7 +134,7 @@ Under each assistant turn:
 | **Shift+Enter** | Insert newline in the compose box |
 
 While generating, Hub Vincent morphs the Send control (↑) into **Stop** (■) in
-the same spot (PX-085) — click aborts the live ask. Enter does not Stop.
+the same spot — click aborts the live ask. Enter does not Stop.
 
 Keys still apply; Vincent does **not** show an on-screen key hint or hop/via status under the composer. Progress (“Thinking…”) and the reply live only in the conversation panel.
 
@@ -150,10 +149,10 @@ headings, bold / italic / code, fences, quotes, pipe tables for comparisons,
 and http(s) links. After every ```mermaid fence, one line with
 [Open in Mermaid Live](https://mermaid.live/). Browser Hub Ask also draws SVG
 from those fences (vendored mermaid) in a fixed viewport with Graph/Source
-toggle and zoom/pan (PX-084). No decorative `***` / HR chrome.
+toggle and zoom/pan. No decorative `***` / HR chrome.
 Ask (Hub): completions ~28px inset; composer ~12px so the chatbox sits nearer
 the panel edge; quiet cyan accents on nav/header/composer borders. Hub HTML
-uses ~16px block gaps + ~1.55 line-height (document rhythm — PX-071).
+uses ~16px block gaps + ~1.55 line-height (document rhythm).
 
 | Tag | Meaning |
 |-----|---------|
@@ -161,9 +160,9 @@ uses ~16px block gaps + ~1.55 line-height (document rhythm — PX-071).
 | `h1` / `h2` / `h3` | ATX headings (`#` … `###`) — colored (cyan / violet / soft cyan) |
 | `bold` | `**…**` |
 | `italic` | `*…*` or `_…_` |
-| `code` | Inline `` `…` ``; Hub/Search Answer: tap the grey chip to copy (PX-108) |
-| `code_block` | Fenced ``` blocks (fence lines omitted from visible text); Hub/Search Answer show a one-click copy control on the block (PX-104) |
-| `quote` | Consecutive `>` lines coalesced into one block; same one-click copy control (PX-104) |
+| `code` | Inline `` `…` ``; Hub/Search Answer: tap the grey chip to copy |
+| `code_block` | Fenced ``` blocks (fence lines omitted from visible text); Hub/Search Answer show a one-click copy control on the block |
+| `quote` | Consecutive `>` lines coalesced into one block; same one-click copy control |
 | `list` | Unordered `-` / `*` (rendered with a bullet) |
 | `olist` | Numbered `1.` / `2.` lines |
 | `table` | GFM pipe table (header + `---` separator + rows) |

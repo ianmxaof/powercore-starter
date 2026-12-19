@@ -1,4 +1,4 @@
-"""Operator-facing Vincent / Hub error playbook.
+"""User-facing Vincent / Hub error playbook.
 
 Maps rotator failure classes (+ failover_log) to plain titles, one-line why,
 and short next actions — so chat never dumps only ``skill_failed`` / raw HTTP.
@@ -118,7 +118,7 @@ def playbook_for(
             "actions": [
                 "Wait ~2 minutes, then send again",
                 "Switch Hub/Vincent route to Auto so another key can answer",
-                "Or pin a different provider in Vault → Models",
+                "Or pick a different provider in the Vincent dropdown",
             ],
         },
         "no_credit": {
@@ -146,8 +146,8 @@ def playbook_for(
                 "or the sticky model name is stale."
             ),
             "actions": [
-                "In Vault → Models, Refresh, then pin a model that still lists",
-                "Star the model you want, then Activate / set fixed route",
+                "Pick another model in Vincent settings (the provider may have renamed it)",
+                "Then set it as the fixed route",
                 "Avoid Hub’s provider-only dropdown alone — it may keep an old default id",
             ],
         },
@@ -186,8 +186,8 @@ def playbook_for(
             ),
             "actions": [
                 "Wait for the cooldown, then retry",
-                "Use a provider that is not cooling (pin it in Models)",
-                "In Models, after fixing a key, Refresh — cooldowns clear on success",
+                "Pick a provider that is not cooling in the Vincent dropdown",
+                "After fixing a key, send again — cooldowns clear on success",
             ],
         },
         "max_hops": {
@@ -195,7 +195,7 @@ def playbook_for(
             "message": "Vincent tried several providers and stopped at max_auto_hops.",
             "actions": [
                 "Pin a known-good provider/model and stay Fixed for a bit",
-                "Raise max_auto_hops in Rotator prefs only if you mean to",
+                "Raise max_auto_hops in Vincent prefs only if you mean to",
                 "Fix or un-exclude keys that keep failing in the log",
             ],
         },
@@ -232,7 +232,7 @@ def playbook_for(
             "message": "No keyed OpenAI-compatible provider matched the route.",
             "actions": [
                 "Add or unlock an LLM API key in Vault → Secrets",
-                "Refresh Models so the pool sees the key",
+                "Send again so Vincent picks up the key",
                 "Pick Auto or a provider that shows has_key in Hub",
             ],
         },
@@ -246,7 +246,7 @@ def playbook_for(
             "actions": [
                 "Read the detail lines below (if any)",
                 "Switch to Auto and retry",
-                "If it repeats, copy the error into a Cursor thread",
+                "If it repeats, copy the error into a bug report",
             ],
         },
     }

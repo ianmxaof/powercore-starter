@@ -711,7 +711,7 @@ def _ok(
     mcp_meta: dict[str, Any] | None = None,
     route_override: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    # Recover paste fences / strip planning when the hop left answer empty (PX-055).
+    # Recover paste fences / strip planning when the hop left answer empty.
     fin = finalize_assistant_reply(content or "")
     cleaned = redact_secrets_in_text(fin.answer if fin.answer else strip_leading_role_labels(content or ""))
     out: dict[str, Any] = {

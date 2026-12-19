@@ -40,7 +40,7 @@ with no white ttk tile. Live answers stream via ``POST /v1/rotator/ask/stream``
 - Use `set_expanded(True)` only when the operator opts in (or for a single primary list region).
 - Use `PowerCoreChromeScrollbar` (or webkit / `scrollbar-color` tokens) for every scrollable region.
 - Scroll **track** must contrast on elevated panels (`--pc-scroll-track` ≠ `--pc-bg-elevated`) so the gutter spans the full pane; the thumb alone is not enough.
-- Thumb / track drag must reach the **end** of the content (`moveto` through `1 - span`; no fake span floor) — see UX PX-038.
+- Thumb / track drag must reach the **end** of the content (`moveto` through `1 - span`; no fake span floor).
 - Prefer rounded accent buttons over square ttk chrome for primary CTAs.
 
 ## Do not

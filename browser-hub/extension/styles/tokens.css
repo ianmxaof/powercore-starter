@@ -1,0 +1,37 @@
+/* PowerCore chrome tokens.
+   Kept as a small local copy (not a build-time import) so this extension has no build step. */
+:root {
+  --pc-bg: #0a0a0b;
+  --pc-bg-elevated: #121214;
+  --pc-bg-overlay: #1a1a1e;
+  --pc-chrome: #2a2a30;
+  --pc-chrome-strong: #3d3d46;
+
+  --pc-fg: #f4f4f5;
+  --pc-fg-muted: #a1a1aa;
+  --pc-fg-subtle: #71717a;
+
+  --pc-accent-cyan: #22d3ee;
+  --pc-ok: #34d399;
+  --pc-warn: #fbbf24;
+  --pc-danger: #fb7185;
+  --pc-info: var(--pc-accent-cyan);
+
+  --pc-space-1: 2px;
+  --pc-space-2: 4px;
+  --pc-space-3: 8px;
+  --pc-space-4: 12px;
+  --pc-space-5: 16px;
+  --pc-radius: 8px;
+  --pc-radius-control: 8px;
+  --pc-border: 1px solid var(--pc-chrome);
+  --pc-font-ui: "Inter", "DM Sans", "Roboto", system-ui, sans-serif;
+  --pc-font-size-xs: 11px;
+  --pc-font-size-sm: 12px;
+  --pc-font-size-md: 13px;
+  --pc-line-tight: 1.25;
+
+  --pc-scroll-track: #1a1a1e;
+  --pc-scroll-thumb: #3f3f46;
+  --pc-scroll-thumb-hover: #52525b;
+}
