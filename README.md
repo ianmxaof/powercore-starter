@@ -54,6 +54,13 @@ Save a `FIRECRAWL_API_KEY` (or `PERPLEXITY_API_KEY`) in the Vault to turn on web
 Optional environment variables are listed in [`.env.example`](.env.example) (data folder, port,
 Credential Manager prefix).
 
+## Updates
+
+At most once a day, Vault reads [`vault-latest.json`](https://powercore.app/data/vault-latest.json)
+from powercore.app (no account, no data sent) and shows a small popup when a newer version is out.
+Clicking it opens the download page; nothing is installed automatically. Turn it off with
+`POWERCORE_UPDATE_CHECK=0`. **Settings → Updates** checks on demand.
+
 ## Tests
 
 ```powershell

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -99,11 +100,11 @@ def check_for_updates(
 
     remote_ver = str(payload.get("version") or "").strip()
     available = is_newer(remote_ver) and bool(payload.get("download_ready") or payload.get("download_url"))
-    state = {
-        "last_check_unix": ts,
-        "last_payload": payload,
-        "update_available": available,
-    }
+    state.update(
+        last_check_unix=ts,
+        last_payload=payload,
+        update_available=available,
+    )
     _save_state(state)
     return {
         "ok": True,
@@ -114,4 +115,28 @@ def check_for_updates(
         "store_url": str(payload.get("notes_url") or "https://powercore.app/#vault-free"),
         "download_url": str(payload.get("download_url") or ""),
         "message": str(payload.get("message") or ""),
+    }
+
+
+def startup_notice(*, url: str | None = None, now: float | None = None) -> dict[str, str] | None:
+    """Background check at tray start: a notice once per new version, else None.
+
+    Shares the 24h cooldown with the Settings check. Set POWERCORE_UPDATE_CHECK=0 to opt out.
+    """
+    if os.environ.get("POWERCORE_UPDATE_CHECK", "").strip().lower() in ("0", "false", "off", "no"):
+        return None
+    result = check_for_updates(url=url, now=now)
+    if not (result.get("ok") and result.get("update_available")):
+        return None
+    latest = result.get("latest") or {}
+    version = str(latest.get("version") or "").strip()
+    state = _load_state()
+    if not version or state.get("notified_version") == version:
+        return None
+    state["notified_version"] = version
+    _save_state(state)
+    return {
+        "version": version,
+        "message": str(latest.get("message") or ""),
+        "url": str(latest.get("notes_url") or latest.get("download_url") or "https://powercore.app/free/"),
     }

@@ -2469,10 +2469,39 @@ class VaultTrayApp(tk.Tk):
         self._pair_decided: set[str] = set()
         self.after(1500, self._poll_pair_requests)
         self.after(5000, self._poll_secrets_auto_lock)
+        self.after(8000, self._startup_update_check)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
         self.bind("<FocusOut>", self._on_root_focus_out, add="+")
         self._install_combobox_glass_guard()
         self.after(50, self._apply_window_prefs_from_disk)
+
+    def _startup_update_check(self) -> None:
+        def work() -> None:
+            try:
+                from vault.updates import startup_notice
+
+                notice = startup_notice()
+            except Exception:  # noqa: BLE001 - offline or bad feed: stay quiet
+                return
+            if notice:
+                try:
+                    self.after(0, lambda: self._show_update_toast(notice))
+                except (tk.TclError, RuntimeError):
+                    pass
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _show_update_toast(self, notice: dict[str, str]) -> None:
+        from tray.powercore_toast import show_toast
+
+        show_toast(
+            self,
+            title=f"PowerCore {notice['version']} is out",
+            body=(notice.get("message") or "Click to see what's new and download.")[:200],
+            colors=PC,
+            duration_ms=15000,
+            on_click=lambda: webbrowser.open(notice["url"]),
+        )
 
     def _poll_pair_requests(self) -> None:
         import queue
