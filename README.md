@@ -65,7 +65,13 @@ py -3.13 -m venv .venv
 Tests use a temporary data folder, a separate port and a throwaway Credential Manager prefix, so
 they never touch an existing Vault.
 
+## License
+
+The code is under the [MIT License](LICENSE). Third-party libraries bundled with the Browser Hub
+keep their own licenses; see [`browser-hub/THIRD_PARTY_NOTICES.md`](browser-hub/THIRD_PARTY_NOTICES.md).
+
 ## Branding
 
-The PowerCore name and the images in `design/brand/` are PowerCore branding. See
+The PowerCore name, the images in `design/brand/` and the Browser Hub icons in
+`browser-hub/extension/icons/` are PowerCore branding and are not covered by the MIT License. See
 [`design/brand/README.md`](design/brand/README.md).
