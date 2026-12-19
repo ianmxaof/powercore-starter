@@ -6,13 +6,15 @@
 *.key
 __pycache__/
 *.pyc
+.pytest_cache/
 node_modules/
 dist/
 .tmp/
 .venv/
+logs/
+*.log
 .cursor/
 .claude/
 .codex/
 *.sqlite*
 *.db
-

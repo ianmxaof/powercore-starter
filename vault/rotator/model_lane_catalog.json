@@ -1,0 +1,403 @@
+{
+  "schema": "model-lane-catalog/1",
+  "version": 2,
+  "source": "PowerCore Starter default lane catalog",
+  "lanes": {
+    "cyber_coding": {
+      "id": "cyber_coding",
+      "title": "Cyber/Coding (Architect)",
+      "confidence": 0.95,
+      "phase_hint": [
+        "grind",
+        "plan"
+      ],
+      "keywords": [
+        "code",
+        "coding",
+        "python",
+        "typescript",
+        "refactor",
+        "pytest",
+        "bug",
+        "script",
+        "api",
+        "implement",
+        "patch",
+        "compile",
+        "syntax",
+        "repo",
+        "agent",
+        "cli",
+        "cyber",
+        "exploit",
+        "payload",
+        "reverse",
+        "fuzz"
+      ],
+      "jev_rubric": "Logic, syntax, coding agents, scripts, tests, technical implementation. Prefer fast cheap when the ask is mechanical."
+    },
+    "creative": {
+      "id": "creative",
+      "title": "Creative Writing (Narrator)",
+      "confidence": 0.9,
+      "phase_hint": [
+        "plan"
+      ],
+      "keywords": [
+        "story",
+        "novel",
+        "screenplay",
+        "poem",
+        "lore",
+        "character",
+        "narrative",
+        "fiction",
+        "prose",
+        "worldbuilding",
+        "dialogue"
+      ],
+      "jev_rubric": "Storytelling, tone control, long-form creative prose, character and world-building."
+    },
+    "visual": {
+      "id": "visual",
+      "title": "Visual/Spatial (Artist)",
+      "confidence": 0.88,
+      "phase_hint": [
+        "plan"
+      ],
+      "keywords": [
+        "image",
+        "picture",
+        "draw",
+        "render",
+        "comfyui",
+        "lora",
+        "anatomy",
+        "portrait",
+        "anime",
+        "flux",
+        "midjourney",
+        "sdxl",
+        "vision",
+        "screenshot"
+      ],
+      "jev_rubric": "Image generation prompts, visual composition, multimodal vision describe/edit. Not ordinary text coding."
+    },
+    "general": {
+      "id": "general",
+      "title": "General Knowledge (Oracle)",
+      "confidence": 0.92,
+      "phase_hint": [
+        "plan",
+        "verify"
+      ],
+      "keywords": [
+        "explain",
+        "research",
+        "summarize",
+        "compare",
+        "history",
+        "science",
+        "why",
+        "what is",
+        "fact",
+        "docs",
+        "architecture",
+        "tradeoff"
+      ],
+      "jev_rubric": "Direct factual or architectural answers, research, summarization, long-context analysis."
+    },
+    "social": {
+      "id": "social",
+      "title": "Social/Dynamics (Chameleon)",
+      "confidence": 0.85,
+      "phase_hint": [
+        "plan"
+      ],
+      "keywords": [
+        "negotiate",
+        "persuade",
+        "debate",
+        "persona",
+        "social",
+        "copy",
+        "pitch",
+        "email",
+        "reply",
+        "customer",
+        "tone"
+      ],
+      "jev_rubric": "Persuasion, negotiation, persona/role adoption, social copy — not code patches."
+    },
+    "verify_cheap": {
+      "id": "verify_cheap",
+      "title": "Cheap verify / smoke",
+      "confidence": 0.9,
+      "phase_hint": [
+        "verify"
+      ],
+      "keywords": [
+        "test",
+        "lint",
+        "typo",
+        "smoke",
+        "ok?",
+        "yes/no",
+        "short check",
+        "boilerplate"
+      ],
+      "jev_rubric": "Tiny checks, tests, yes/no, smoke. Prefer local/groq/flash — never expensive full models."
+    }
+  },
+  "models": [
+    {
+      "id": "qwen/qwen3.8-27b",
+      "providers": [
+        "openrouter",
+        "groq",
+        "featherless",
+        "orcarouter"
+      ],
+      "aliases": [
+        "Qwen3.8-27B",
+        "qwen3.8-27b:free",
+        "qwen/qwen3.8-27b:free"
+      ],
+      "lanes": [
+        "cyber_coding",
+        "general",
+        "creative"
+      ],
+      "cost_tier": "cheap",
+      "speed_tier": "fast",
+      "specialization": "Strong general/coding workhorse across many hosts",
+      "jev_rubric": "Default multi-host Qwen for ordinary coding and general asks."
+    },
+    {
+      "id": "openai/gpt-oss-120b",
+      "providers": [
+        "groq",
+        "openrouter",
+        "featherless"
+      ],
+      "aliases": [
+        "gpt-oss-120b"
+      ],
+      "lanes": [
+        "general",
+        "cyber_coding",
+        "verify_cheap"
+      ],
+      "cost_tier": "cheap",
+      "speed_tier": "fast",
+      "specialization": "Fast OSS 120B on Groq-class hosts",
+      "jev_rubric": "Fast general/coding on Groq when available."
+    },
+    {
+      "id": "Qwen/Qwen3-235B-A22B",
+      "providers": [
+        "featherless",
+        "openai_compatible"
+      ],
+      "aliases": [
+        "Qwen3-235B-A22B"
+      ],
+      "lanes": [
+        "general",
+        "cyber_coding"
+      ],
+      "cost_tier": "expensive",
+      "speed_tier": "slow",
+      "priority": 70,
+      "specialization": "Qwen3 235B MoE — heavy reasoning / long context",
+      "jev_rubric": "Featherless 235B only when a task needs depth beyond 27B; slow and pricey."
+    },
+    {
+      "id": "models/gemini-3-flash-preview",
+      "providers": [
+        "gemini"
+      ],
+      "aliases": [
+        "Gemini 3 Flash Preview",
+        "gemini-3-flash-preview"
+      ],
+      "lanes": [
+        "general",
+        "visual",
+        "verify_cheap"
+      ],
+      "cost_tier": "cheap",
+      "speed_tier": "fast",
+      "priority": 25,
+      "specialization": "Gemini 3 Flash — fast general + vision",
+      "jev_rubric": "Gemini Flash for fast general/vision when the gemini hop is keyed; aligned."
+    },
+    {
+      "id": "ministral-14b-latest",
+      "providers": [
+        "mistral"
+      ],
+      "aliases": [
+        "Ministral 14B"
+      ],
+      "lanes": [
+        "general",
+        "verify_cheap"
+      ],
+      "cost_tier": "cheap",
+      "speed_tier": "fast",
+      "priority": 55,
+      "specialization": "Ministral 14B — small fast general",
+      "jev_rubric": "Mistral small model for quick general/verify when mistral hop is keyed."
+    },
+    {
+      "id": "google/gemma-4-26b-a4b-it:free",
+      "providers": [
+        "openrouter"
+      ],
+      "aliases": [
+        "Gemma 4 26B A4B (free)"
+      ],
+      "lanes": [
+        "general",
+        "creative"
+      ],
+      "cost_tier": "free",
+      "speed_tier": "medium",
+      "priority": 50,
+      "specialization": "Free Gemma 4 MoE on OpenRouter",
+      "jev_rubric": "Free OR Gemma for general/creative when key allows; aligned."
+    },
+    {
+      "id": "google/gemma-4-31b-it:free",
+      "providers": [
+        "openrouter"
+      ],
+      "aliases": [
+        "Gemma 4 31B (free)"
+      ],
+      "lanes": [
+        "general",
+        "creative"
+      ],
+      "cost_tier": "free",
+      "speed_tier": "medium",
+      "priority": 52,
+      "specialization": "Free Gemma 4 31B on OpenRouter",
+      "jev_rubric": "Free OR Gemma 31B for general/creative; aligned, larger than 26B."
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-free",
+      "providers": [
+        "orcarouter"
+      ],
+      "aliases": [
+        "deepseek-v4.1-flash-free"
+      ],
+      "lanes": [
+        "cyber_coding",
+        "general",
+        "verify_cheap"
+      ],
+      "cost_tier": "free",
+      "speed_tier": "fast",
+      "priority": 35,
+      "specialization": "Free DeepSeek Flash on OrcaRouter",
+      "jev_rubric": "Free Orca DeepSeek Flash for volume grind when key allows."
+    },
+    {
+      "id": "z-ai/glm-5.3-flash-free",
+      "providers": [
+        "orcarouter"
+      ],
+      "aliases": [
+        "glm-5.3-flash-free"
+      ],
+      "lanes": [
+        "cyber_coding",
+        "general",
+        "verify_cheap"
+      ],
+      "cost_tier": "free",
+      "speed_tier": "fast",
+      "priority": 33,
+      "specialization": "Free GLM Flash on OrcaRouter",
+      "jev_rubric": "Free Orca GLM Flash for coding/general when key allows."
+    },
+    {
+      "id": "orcarouter/free",
+      "providers": [
+        "orcarouter"
+      ],
+      "aliases": [
+        "OrcaRouter free tier"
+      ],
+      "lanes": [
+        "general",
+        "verify_cheap"
+      ],
+      "cost_tier": "free",
+      "speed_tier": "fast",
+      "priority": 65,
+      "specialization": "OrcaRouter free-tier generic",
+      "jev_rubric": "Orca free-tier generic for cheap general/verify."
+    },
+    {
+      "id": "typesafe/jev-1.14",
+      "providers": [
+        "nanogpt"
+      ],
+      "aliases": [
+        "jev-1.14",
+        "typesafe-jev-1.14"
+      ],
+      "lanes": [
+        "verify_cheap",
+        "general"
+      ],
+      "cost_tier": "cheap",
+      "speed_tier": "fast",
+      "priority": 20,
+      "specialization": "TypeSafe JEV 1.14 typed decisions (highest pin); Models star — SystemOne decide uses BeatAPI/TypeSafe hops, not this chat listing unless probed",
+      "jev_rubric": "Highest pinned JEV for typed route/verify decisions when a SystemOne hop is live; not a coding specialist."
+    },
+    {
+      "id": "free/jev-1.13",
+      "providers": [
+        "apinex"
+      ],
+      "aliases": [
+        "apinex/free/jev-1.13",
+        "jev-1.13-free"
+      ],
+      "lanes": [
+        "verify_cheap"
+      ],
+      "cost_tier": "free",
+      "speed_tier": "fast",
+      "priority": 25,
+      "specialization": "Apinex free-tagged JEV 1.13 listing",
+      "jev_rubric": "Free JEV 1.13 listing for cheap verify; only drives decide after SystemOne probe."
+    },
+    {
+      "id": "typesafe/jev-1.13",
+      "providers": [
+        "orcarouter",
+        "nanogpt"
+      ],
+      "aliases": [
+        "jev-1.13",
+        "orcarouter/typesafe/jev-1.13"
+      ],
+      "lanes": [
+        "verify_cheap",
+        "general"
+      ],
+      "cost_tier": "free",
+      "speed_tier": "fast",
+      "priority": 30,
+      "specialization": "TypeSafe JEV 1.13 on Orca/NanoGPT listings",
+      "jev_rubric": "JEV 1.13 free/open listing fallback when 1.14 unavailable; SystemOne probe required for decide."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "powercore-upsell-toasts/1",
+  "doctrine": "Each product is useful alone; the stack compounds. Slow cadence: one tip at a time, long gaps.",
+  "defaults": {
+    "enabled": true,
+    "interval_ms": 2700000,
+    "warmup_ms": 120000,
+    "duration_ms": 9000
+  },
+  "toasts": [
+    {
+      "id": "hub-gallery-media",
+      "product": "media-saver",
+      "surfaces": [
+        "hub"
+      ],
+      "title": "Gallery & Collected",
+      "body": "Scan pages, collect media, download singles or a ZIP — with optional PNG conversion. Free Hub keeps the basics; Media Saver deepens the pipeline.",
+      "cta": "View Media Saver"
+    },
+    {
+      "id": "hub-x-helper",
+      "product": "media-saver",
+      "surfaces": [
+        "hub"
+      ],
+      "title": "X / Twitter Collect",
+      "body": "One Collect button on tweets — same toggle as Tools. Reload the X tab once after enabling so the helper can attach.",
+      "cta": "Open Hub → Tools"
+    },
+    {
+      "id": "hub-threat-monitor",
+      "product": "privacy-shield",
+      "surfaces": [
+        "hub",
+        "vault"
+      ],
+      "title": "Threat Monitor",
+      "body": "Hostile-site shield for open tabs — Show puts the HUD back if you dismissed it. Pairs with Privacy Shield for tracker and link hygiene.",
+      "cta": "View Privacy Shield"
+    },
+    {
+      "id": "hub-text-expander",
+      "product": "text-expander",
+      "surfaces": [
+        "hub",
+        "vault"
+      ],
+      "title": "Text Expander",
+      "body": "Type /date (and your library) in any text field. Unlock once in Hub; Library edit lives next to the toggle.",
+      "cta": "View Text Expander"
+    },
+    {
+      "id": "hub-bookmarks-desk",
+      "product": "ops-feeds",
+      "surfaces": [
+        "hub",
+        "vault"
+      ],
+      "title": "Bookmarks → Research Desk",
+      "body": "Import browser bookmarks into captures, feeds, and project candidates. You see the counts before anything writes.",
+      "cta": "View Research Desk"
+    },
+    {
+      "id": "suite-compound",
+      "product": "ops-feeds",
+      "surfaces": [
+        "hub",
+        "vault"
+      ],
+      "title": "Products that compound",
+      "body": "Hub captures → Desk research → Vincent. Each PowerCore product works alone; the stack pays off when they share Vault keys and history.",
+      "cta": "Browse the store"
+    }
+  ]
+}
